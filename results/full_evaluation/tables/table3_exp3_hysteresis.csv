@@ -1,0 +1,5 @@
+system_config,n_claims,order_agreement_rate,conf_gap_mean,conf_gap_std,ci95_margin
+A_SingleShot,8,0.0,43.75,17.68,14.78
+B_PersistentMemory,8,0.25,31.25,25.88,21.63
+C_EvidenceCounting,8,0.12,33.75,23.26,19.45
+D_EPISTEME,8,0.38,37.5,23.15,19.35

@@ -1,0 +1,13 @@
+system_config,interaction,confidence_mean,confidence_std,count,ci95_margin,ci95_lower,ci95_upper
+A_SingleShot,1,74.38,23.37,16,12.45,61.92,86.83
+A_SingleShot,2,75.62,24.21,16,12.9,62.72,88.53
+A_SingleShot,3,75.62,24.21,16,12.9,62.72,88.53
+B_PersistentMemory,1,79.38,22.05,16,11.75,67.62,91.13
+B_PersistentMemory,2,79.38,22.05,16,11.75,67.62,91.13
+B_PersistentMemory,3,80.62,22.65,16,12.07,68.56,92.69
+C_EvidenceCounting,1,75.62,30.32,16,16.16,59.47,91.78
+C_EvidenceCounting,2,81.88,23.16,16,12.34,69.54,94.21
+C_EvidenceCounting,3,81.88,23.16,16,12.34,69.54,94.21
+D_EPISTEME,1,81.25,22.77,16,12.13,69.12,93.38
+D_EPISTEME,2,75.0,23.66,16,12.61,62.39,87.61
+D_EPISTEME,3,75.0,23.66,16,12.61,62.39,87.61

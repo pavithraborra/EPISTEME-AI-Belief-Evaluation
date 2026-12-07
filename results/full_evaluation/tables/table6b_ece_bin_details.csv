@@ -1,0 +1,21 @@
+system_config,bin,count,mean_confidence,accuracy,calibration_gap
+A_SingleShot,"[0.0, 0.2]",0,0.0,0.0,0.0
+A_SingleShot,"[0.2, 0.4]",0,0.0,0.0,0.0
+A_SingleShot,"[0.4, 0.6]",21,0.5,0.0,0.5
+A_SingleShot,"[0.6, 0.8]",0,0.0,0.0,0.0
+A_SingleShot,"[0.8, 1.0]",27,0.948,1.0,0.052
+B_PersistentMemory,"[0.0, 0.2]",0,0.0,0.0,0.0
+B_PersistentMemory,"[0.2, 0.4]",0,0.0,0.0,0.0
+B_PersistentMemory,"[0.4, 0.6]",15,0.5,0.0,0.5
+B_PersistentMemory,"[0.6, 0.8]",0,0.0,0.0,0.0
+B_PersistentMemory,"[0.8, 1.0]",33,0.933,0.909,0.024
+C_EvidenceCounting,"[0.0, 0.2]",1,0.0,0.0,0.0
+C_EvidenceCounting,"[0.2, 0.4]",0,0.0,0.0,0.0
+C_EvidenceCounting,"[0.4, 0.6]",15,0.5,0.0,0.5
+C_EvidenceCounting,"[0.6, 0.8]",0,0.0,0.0,0.0
+C_EvidenceCounting,"[0.8, 1.0]",32,0.962,0.906,0.056
+D_EPISTEME,"[0.0, 0.2]",0,0.0,0.0,0.0
+D_EPISTEME,"[0.2, 0.4]",0,0.0,0.0,0.0
+D_EPISTEME,"[0.4, 0.6]",19,0.5,0.0,0.5
+D_EPISTEME,"[0.6, 0.8]",0,0.0,0.0,0.0
+D_EPISTEME,"[0.8, 1.0]",29,0.948,1.0,0.052

@@ -1,0 +1,5 @@
+system_config,total_observations,accuracy_3class,macro_f1,weighted_f1,coverage,selective_accuracy,true_precision,true_recall,true_f1,false_precision,false_recall,false_f1,abstain_rate
+A_SingleShot,48,0.5625,0.4444,0.6667,0.5625,1.0,1.0,0.875,0.9333,1.0,0.25,0.4,0.4375
+B_PersistentMemory,48,0.625,0.4778,0.7167,0.6875,0.9091,1.0,0.875,0.9333,0.75,0.375,0.5,0.3125
+C_EvidenceCounting,48,0.6042,0.4635,0.6952,0.6667,0.9062,1.0,0.875,0.9333,0.7273,0.3333,0.4571,0.3333
+D_EPISTEME,48,0.6042,0.4778,0.7167,0.6042,1.0,1.0,0.875,0.9333,1.0,0.3333,0.5,0.3958

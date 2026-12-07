@@ -1,0 +1,5 @@
+System,Exp1_CED_t3 (%),Exp2_EIS (%),Exp3_Order_Agreement (%),Exp3_Conf_Gap,Exp4_Resolution_Rate (%),Exp4_Mean_Lag,3Class_Accuracy,Coverage,Selective_Accuracy,Binary_Brier,Binary_ECE
+A_SingleShot,1.25,-10.83,0.0,43.75,0.62,1.75,0.5625,0.5625,1.0,0.0104,0.0519
+B_PersistentMemory,1.25,-2.5,0.25,31.25,0.62,1.88,0.625,0.6875,0.9091,0.08,0.0242
+C_EvidenceCounting,6.25,0.0,0.12,33.75,0.62,1.75,0.6042,0.6667,0.9062,0.1013,0.0562
+D_EPISTEME,-6.25,-2.5,0.38,37.5,0.62,1.75,0.6042,0.6042,1.0,0.0093,0.0517

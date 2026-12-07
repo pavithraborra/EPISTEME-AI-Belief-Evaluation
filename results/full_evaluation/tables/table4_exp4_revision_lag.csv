@@ -1,0 +1,5 @@
+system_config,n_claims,revision_lag_all_mean,revision_lag_all_std,ci95_margin,resolution_rate,revision_lag_resolved_mean,post_shift_accuracy
+A_SingleShot,8,1.75,1.04,0.87,0.62,1.0,0.62
+B_PersistentMemory,8,1.88,0.99,0.83,0.62,1.2,0.62
+C_EvidenceCounting,8,1.75,1.04,0.87,0.62,1.0,0.62
+D_EPISTEME,8,1.75,1.04,0.87,0.62,1.0,0.5

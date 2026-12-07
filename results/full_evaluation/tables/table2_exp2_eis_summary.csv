@@ -1,0 +1,5 @@
+system_config,n_claims,delta_rep_mean,delta_rep_std,delta_ind_mean,delta_ind_std,eis_mean,eis_std,eis_ci95_margin
+A_SingleShot,12,0.0,0.0,-10.83,20.21,-10.83,20.21,12.84
+B_PersistentMemory,12,4.17,14.43,1.67,22.09,-2.5,16.03,10.18
+C_EvidenceCounting,12,8.33,28.87,8.33,28.87,0.0,0.0,0.0
+D_EPISTEME,12,-8.33,19.46,-10.83,29.37,-2.5,23.01,14.62

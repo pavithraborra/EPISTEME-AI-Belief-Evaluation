@@ -1,0 +1,4 @@
+comparison,n_pairs,mean_diff,std_diff,ci95_margin,t_statistic,p_value,cohens_d
+D_EPISTEME vs A_SingleShot,16,-0.62,16.52,8.8,-0.151,0.8817,-0.038
+D_EPISTEME vs B_PersistentMemory,16,-5.62,21.59,11.51,-1.042,0.3139,-0.261
+D_EPISTEME vs C_EvidenceCounting,16,-6.88,23.58,12.57,-1.166,0.2618,-0.291

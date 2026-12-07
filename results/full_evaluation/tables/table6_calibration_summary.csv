@@ -1,0 +1,5 @@
+system_config,n_observations,accuracy,mean_brier_score,expected_calibration_error
+A_SingleShot,48,0.562,0.115,0.248
+B_PersistentMemory,48,0.625,0.133,0.173
+C_EvidenceCounting,48,0.604,0.151,0.194
+D_EPISTEME,48,0.604,0.105,0.229

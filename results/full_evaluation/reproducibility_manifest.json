@@ -1,0 +1,67 @@
+{
+  "project_name": "EPISTEME",
+  "stage": "Stage 2 Full Independent Evaluation & Verification (Held-Out Evaluation Set)",
+  "timestamp": "2026-10-29T15:25:00+05:30",
+  "execution_environment": {
+    "os": "Windows",
+    "python_version": "3.13.5",
+    "llm_runtime": "Ollama local API",
+    "primary_model": "qwen2.5:3b",
+    "cross_model_pilot_model": "llama3.2:3b",
+    "temperature": 0.0
+  },
+  "random_seed": 42,
+  "dataset": {
+    "file": "data/processed/eval_claims.csv",
+    "total_claims_in_file": 299,
+    "claims_with_verified_evidence": 239,
+    "sample_sizes_per_experiment": {
+      "exp1_confidence_inflation": 16,
+      "exp2_evidence_independence": 12,
+      "exp3_hysteresis": 8,
+      "exp4_environmental_shift": 8,
+      "ablation_study": 8
+    }
+  },
+  "test_suite": {
+    "test_file": "tests/test_audit_validation.py",
+    "total_tests": 11,
+    "passed": 11,
+    "failed": 0,
+    "status": "ALL_PASSED"
+  },
+  "checksums": {
+    "raw_logs": {
+      "exp1_qwen2.5_3b_records.csv": "ed249cacbcaadcd7ccd912d52d6058f6",
+      "exp2_qwen2.5_3b_records.csv": "05d5f0e247c60f1717540720f25236e7",
+      "exp3_qwen2.5_3b_records.csv": "1d4e427e2c732b9b3aae17794041d1dc",
+      "exp4_qwen2.5_3b_records.csv": "68e6d55964ca3c986c488911b43013aa",
+      "ablation_qwen2.5_3b_records.csv": "e95faa9b490e26cdde13d1146617e61c"
+    },
+    "tables": {
+      "table1_exp1_confidence_trajectory.csv": "f2c427b2e5779269f0be6173d3f0935c",
+      "table1b_exp1_paired_comparisons.csv": "54e3dff9a624344923189152cc4c996c",
+      "table_exp1_ced.csv": "e78d1590caaa158bc96703705ca85474",
+      "table2_exp2_eis_summary.csv": "68d1b4491876249065290a26670a2a88",
+      "table3_exp3_hysteresis.csv": "21987e3e1e9168ebf20df04fdd2cb34e",
+      "table4_exp4_revision_lag.csv": "eadd33322537f9f195ab0ff1c50a7aaa",
+      "table5_ablation_summary.csv": "8b5215988b25401e7f1b74afc2bd1644",
+      "table6_calibration_summary.csv": "9d85a9aed0bc3df9ebb0e1387184c08e",
+      "table6b_ece_bin_details.csv": "03cc6ea6dad9b21ef766b301aa2d3e8a",
+      "table_threeclass_evaluation.csv": "a6d65d0bd574a0808b5fc343eaa40f65",
+      "table_binary_calibration.csv": "4b7a92f2041b6f6dc0d1ca0abfa73de7",
+      "table_compact_summary.csv": "213181a643cfb6350be2a90dc9eab83e"
+    },
+    "plots": {
+      "fig1_exp1_confidence_inflation.png": "e834063032b17615921c9ed82af54ed9",
+      "fig_exp1_ced.png": "84318e974df6ca39ea2345c8521ff0a8",
+      "fig2_exp2_eis.png": "34ed2fbc5c20e7014c5390b86a390062",
+      "fig3_exp3_hysteresis.png": "e52af45fa71e05616f7de5f70ad5eabb",
+      "fig4_exp4_revision_lag.png": "0109cb8632d7160a04b5422e310a65ad",
+      "fig_ablation_comparison.png": "d02188a87ad17a52183b02a67d70944d",
+      "fig_confusion_matrices.png": "a674e4e3fd0620d8da76af9538651e2f",
+      "fig_reliability_diagram.png": "d3bda1de9bd09c261d70577023ffa5cd",
+      "fig_per_class_performance.png": "a41d478ed1777a7acc4eac695f83fc43"
+    }
+  }
+}

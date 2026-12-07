@@ -1,0 +1,5 @@
+system_config,n_committed,total_observations,coverage,selective_accuracy,binary_brier_score,binary_ece
+A_SingleShot,27,48,0.5625,1.0,0.0104,0.0519
+B_PersistentMemory,33,48,0.6875,0.9091,0.08,0.0242
+C_EvidenceCounting,32,48,0.6667,0.9062,0.1013,0.0562
+D_EPISTEME,29,48,0.6042,1.0,0.0093,0.0517

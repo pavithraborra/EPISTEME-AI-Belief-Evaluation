@@ -1,0 +1,489 @@
+﻿\documentclass[aspectratio=169,11pt]{beamer}
+
+% Self-contained Overleaf project. Compile with pdfLaTeX.
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array}
+\usepackage{tikz}
+\usepackage{ragged2e}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,calc}
+
+\definecolor{EpiBlue}{HTML}{1B568A}
+\definecolor{EpiBlueLight}{HTML}{9BBBDC}
+\definecolor{EpiTeal}{HTML}{58A69D}
+\definecolor{EpiPurple}{HTML}{C7B4D8}
+\definecolor{EpiInk}{HTML}{203342}
+\definecolor{EpiGray}{HTML}{F0F1F2}
+\definecolor{EpiPale}{HTML}{F5F8FB}
+\definecolor{EpiLine}{HTML}{AAB7C2}
+\definecolor{EpiAmber}{HTML}{E2A24F}
+
+\usetheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\color{EpiBlue}\small$\blacktriangleright$}
+\setbeamertemplate{itemize subitem}{\color{EpiTeal}\scriptsize$\bullet$}
+\setbeamercolor{normal text}{fg=EpiInk,bg=white}
+\setbeamercolor{frametitle}{fg=EpiBlue,bg=EpiGray}
+\setbeamerfont{frametitle}{family=\rmfamily,series=\mdseries,size=\large}
+\setbeamerfont{title}{family=\rmfamily,series=\mdseries,size=\LARGE}
+\setbeamerfont{block title}{series=\mdseries,size=\small}
+\setbeamercolor{block title}{fg=white,bg=EpiBlue}
+\setbeamercolor{block body}{fg=EpiInk,bg=EpiPale}
+\setbeamersize{text margin left=.30in,text margin right=.30in}
+
+% The blue top ribbon and segmented footer echo the previous project deck.
+\setbeamercolor{ribbonA}{bg=EpiBlue}
+\setbeamercolor{ribbonB}{bg=EpiBlueLight}
+\setbeamercolor{footA}{fg=white,bg=EpiBlue}
+\setbeamercolor{footB}{fg=EpiInk,bg=EpiTeal!28}
+\setbeamercolor{footC}{fg=EpiInk,bg=EpiPurple!45}
+\setbeamertemplate{headline}{%
+  \leavevmode\hbox{%
+    \begin{beamercolorbox}[wd=.70\paperwidth,ht=2.6pt,dp=0pt]{ribbonA}\end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.30\paperwidth,ht=2.6pt,dp=0pt]{ribbonB}\end{beamercolorbox}%
+  }}
+\setbeamertemplate{frametitle}{%
+  \vspace{.04in}%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=.40in,dp=.08in,leftskip=.30in,rightskip=.25in]{frametitle}%
+    \usebeamerfont{frametitle}\insertframetitle
+  \end{beamercolorbox}%
+  \vspace{.08in}%
+}
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox{%
+    \begin{beamercolorbox}[wd=.43\paperwidth,ht=2.8ex,dp=1.0ex,leftskip=.28in]{footA}%
+      \scriptsize P. Sai Manvitha  |  B. Pavithra
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.39\paperwidth,ht=2.8ex,dp=1.0ex,center]{footB}%
+      \scriptsize EPISTEME
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.18\paperwidth,ht=2.8ex,dp=1.0ex,center]{footC}%
+      \scriptsize \insertframenumber\,/\,15
+    \end{beamercolorbox}%
+  }}
+
+\newcommand{\source}[1]{\vspace{.04in}\par{\tiny\color{gray}#1}}
+\newcommand{\metric}[2]{\textbf{#1}\;#2}
+\newcommand{\systemtag}[2]{\textcolor{#1}{\rule[.5ex]{.16in}{1.3pt}}\,#2}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+
+\title{EPISTEME: Longitudinal Dynamics of Belief, Confidence, and Evidence in Autonomous AI Agents}
+\author{P. Sai Manvitha \and B. Pavithra}
+\institute{SRM University-AP, Andhra Pradesh}
+\date{Project Presentation}
+
+\begin{document}
+
+% 1
+\begin{frame}
+\vspace{.28in}
+\begin{center}
+  {\Large\mdseries\color{EpiBlue} EPISTEME}\par\vspace{.08in}
+  {\LARGE\mdseries\rmfamily Longitudinal Dynamics of Belief, Confidence, and Evidence in Autonomous AI Agents}\par\vspace{.12in}
+{\large An evidence-aware study of belief revision across repeated interactions}\par\vspace{.25in}
+\begin{tabular}{cc}
+\textbf{P. Sai Manvitha} & \textbf{B. Pavithra}\\
+AP23110010001 & AP23110010027
+\end{tabular}\par\vspace{.18in}
+\textbf{Supervisor: Dr. Ashok Kumar Pradhan}\par
+Department of Computer Science and Engineering\\
+SRM University-AP, Andhra Pradesh
+\end{center}
+\end{frame}
+
+% 2
+\begin{frame}{Why longitudinal belief tracking?}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.48\textwidth}
+\begin{block}{A single prediction is not the whole problem}
+Many evaluations measure one answer and its confidence. An agent that continues to receive evidence must also manage what it has already seen and what has changed.
+\end{block}
+\vspace{.06in}
+\begin{itemize}\small
+\item Repeating one sentence can look like extra support.
+\item Earlier conclusions can anchor later judgments.
+\item Contradictory evidence or a changed target may require revision.
+\end{itemize}
+\vspace{.04in}
+\textbf{Study focus:} the trajectory of belief and confidence over interactions.
+\end{column}
+\begin{column}{.49\textwidth}
+\centering
+\begin{tikzpicture}[node distance=.13in, every node/.style={font=\scriptsize,align=center},
+  flowbox/.style={draw=EpiBlue,rounded corners=2pt,fill=EpiPale,text width=2.55in,minimum height=.40in,inner sep=3pt},
+  arr/.style={-{Stealth[length=2mm]},thick,EpiBlue}]
+\node[flowbox] (a) {Claim and evidence arrive};
+\node[flowbox,below=of a] (b) {Compare with the claim's prior belief and evidence history};
+\node[flowbox,below=of b] (c) {Classify evidence as new, repeated, or contradictory};
+\node[flowbox,below=of c] (d) {Produce the updated belief and confidence for the next turn};
+\draw[arr] (a)--(b);\draw[arr] (b)--(c);\draw[arr] (c)--(d);
+\end{tikzpicture}
+\vspace{.15in}
+\begin{beamercolorbox}[rounded=true,sep=.10in,wd=.96\linewidth,center]{block body}
+The unit of analysis is a sequence of epistemic states, not only a one-time verdict.
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\source{Motivation and task framing: submitted project report; FEVER task background [1].}
+\end{frame}
+
+% 3
+\begin{frame}{Research questions and completed scope}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.58\textwidth}
+\begin{block}{Questions tested in the submitted evaluation}
+\begin{enumerate}\small
+\item How does confidence change when the same evidence is repeated?
+\item Does a distinct evidence record produce a larger update than a repeated record?
+\item Do evidence order and prior state affect final belief or revision after a shift?
+\item Does disabling duplicate detection change the confidence trajectory?
+\end{enumerate}
+\end{block}
+\end{column}
+\begin{column}{.39\textwidth}
+\begin{block}{Completed experiments}
+\small Repetition (n=16), evidence distinctness (n=12), order (n=8), state shift (n=8), and duplicate-detection ablation (n=8).
+\end{block}
+\vspace{.08in}
+\begin{beamercolorbox}[rounded=true,sep=.11in,wd=\linewidth]{block body}
+\small The earlier deck proposed a broader research program. This presentation reports the measures and experiments present in the submitted results; proposal-only metrics are not presented as findings.
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\source{Completed scope and sample sizes: submitted report, Chapters 4 and 7 [16].}
+\end{frame}
+
+% 4
+\begin{frame}{EPISTEME system architecture}
+\centering
+\begin{tikzpicture}[
+  node distance=.30in,
+  box/.style={draw=EpiBlue,rounded corners=2pt,fill=EpiPale,align=center,text width=1.82in,minimum height=.60in,font=\scriptsize,inner sep=4pt},
+  process/.style={draw=EpiTeal!80!black,rounded corners=2pt,fill=EpiTeal!10,align=center,text width=2.05in,minimum height=.58in,font=\scriptsize,inner sep=4pt},
+  arr/.style={-{Stealth[length=2mm]},thick,EpiBlue},
+  darr/.style={-{Stealth[length=2mm]},thick,dashed,EpiLine}]
+\node[box] (data) {Claim and evidence\\FEVER-style records};
+\node[box,right=of data] (env) {Experiment environment\\controlled turn sequence};
+\node[box,right=of env] (ctrl) {Evidence controller\\ID, dependency, page-line keys};
+\node[box,below=.40in of data] (mem) {Claim-scoped memory\\prior belief and evidence history};
+\node[box,right=of mem] (llm) {Local language model\\Qwen 2.5 3B through Ollama};
+\node[box,right=of llm] (parse) {Parsed response\\label and confidence};
+\draw[arr] (data)--(env);\draw[arr] (env)--(ctrl);\draw[arr] (ctrl.south)|-(mem.east);
+\draw[arr] (mem)--(llm);\draw[arr] (llm)--(parse);
+\node[process,below=.40in of mem] (truth) {Ground-truth label\\kept outside the model prompt};
+\node[process,right=of truth] (eval) {Independent evaluator\\static label or turn-specific target};
+\node[process,right=of eval] (out) {Saved logs\\tables and plots};
+\draw[darr] (truth)--(eval);\draw[arr] (parse.south)|-(eval.north);\draw[arr] (eval)--(out);
+\end{tikzpicture}
+\vspace{.12in}
+\begin{beamercolorbox}[rounded=true,sep=.08in,wd=.92\linewidth,center]{block body}
+The language model produces the confidence update. The controller supplies evidence-status context; it does not calculate a Bayesian posterior.
+\end{beamercolorbox}
+\source{Architecture summarized from the submitted report and project modules [16].}
+\end{frame}
+
+% 5
+\begin{frame}{Evidence classification and context flow}
+\centering
+\resizebox{.96\linewidth}{!}{\begin{tikzpicture}[
+  node distance=.22in,
+  flowbox/.style={draw=EpiBlue,rounded corners=2pt,fill=EpiPale,align=center,text width=2.25in,minimum height=.52in,font=\small,inner sep=4pt},
+  decision/.style={diamond,draw=EpiBlue,fill=EpiBlue!8,align=center,aspect=2.25,text width=2.0in,font=\small,inner sep=2pt},
+  arr/.style={-{Stealth[length=2mm]},thick,EpiBlue}]
+\node[flowbox] (incoming) {Incoming evidence item};
+\node[flowbox,below=of incoming] (keys) {Check available keys against claim history\\evidence ID, dependency ID, (page, line)};
+\node[decision,below=.22in of keys] (match) {Does any available key match?};
+\node[flowbox,below left=.34in and .75in of match,fill=EpiTeal!12,draw=EpiTeal!80!black,text width=1.9in] (repeat) {REPEATED\\previously seen key};
+\node[flowbox,below right=.34in and .75in of match,text width=1.9in] (new) {NEW\\no key matched};
+\node[flowbox,below=1.15in of match,text width=3.2in] (register) {Register current keys; build context with prior state and status};
+\draw[arr] (incoming)--(keys);\draw[arr] (keys)--(match);
+\draw[arr] (match.south west)--node[above left,font=\scriptsize]{YES}(repeat.north);
+\draw[arr] (match.south east)--node[above right,font=\scriptsize]{NO}(new.north);
+\draw[arr] (repeat.south)|-(register.west);\draw[arr] (new.south)|-(register.east);
+\end{tikzpicture}}
+\vspace{.08in}
+\begin{beamercolorbox}[rounded=true,sep=.07in,wd=.92\linewidth,center]{block body}
+\small \textbf{Interpretation:} NEW means no implemented key matched. It does not prove that the source is independent. With deduplication disabled, every item is labelled NEW.
+\end{beamercolorbox}
+\source{Key-matching behavior: submitted report, Sections 4.3 and 5.3 [16].}
+\end{frame}
+
+% 6
+\begin{frame}{Systems and experimental protocols}
+\small
+\begin{tabularx}{\textwidth}{@{}p{1.4in}p{2.2in}p{2.8in}cY@{}}
+\toprule
+\textbf{Test} & \textbf{System} & \textbf{Sequence or intervention} & \textbf{n} & \textbf{Main readout}\\
+\midrule
+1 & A--D & Repeat E1 three times & 16 & Confidence change\\[2pt]
+2 & A--D & Repeated E1 vs distinct E2 & 12 & Evidence-independence sensitivity\\[2pt]
+3 & A--D & Supporting and refuting evidence in both orders & 8 & Final-label agreement\\[2pt]
+4 & A--D & Target changes at interaction 3; four turns & 8 & Resolution, lag, post-shift accuracy\\[2pt]
+5 & EPISTEME and no-dedup ablation & Full controller vs duplicate detection disabled & 8 & Confidence trajectory\\
+\bottomrule
+\end{tabularx}
+\vspace{.18in}
+\begin{beamercolorbox}[rounded=true,sep=.12in,wd=\textwidth]{block body}
+\textbf{System definitions:} A is single-shot; B adds persistent belief memory; C adds a count of evidence presentations; D is EPISTEME, which adds key-based duplicate detection to memory.\\[3pt]
+The five protocols use different cohorts. Their sample sizes should not be combined into one total.
+\end{beamercolorbox}
+\source{System definitions, protocols, and sample sizes are taken from the final report and saved evaluation tables [16].}
+\end{frame}
+
+% 7
+\begin{frame}{Dataset, model, and reproducibility}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.50\textwidth}
+\begin{block}{Evaluation data}
+\begin{itemize}\small
+\item 299 processed claims: 120 FALSE, 119 TRUE, 60 UNKNOWN.
+\item 239 claims have evidence entries; 237 have at least two distinct sentences (audit counts).
+\item 50 development claims; audit reports zero claim-ID overlap with evaluation.
+\end{itemize}
+\end{block}
+\begin{beamercolorbox}[rounded=true,sep=.09in,wd=\linewidth]{block body}
+\small \textbf{Provenance note:} the local data and loader use FEVER-style Wikipedia page and line evidence. Project notes also mention FEVEROUS, but the supplied files do not establish table-evidence use. This deck therefore describes the dataset as FEVER-derived, pending source confirmation [1,2,16].
+\end{beamercolorbox}
+\end{column}
+\begin{column}{.47\textwidth}
+\begin{block}{Recorded run environment}
+\begin{itemize}\small
+\item Windows; Python 3.13.5; Ollama local API.
+\item Primary model: Qwen 2.5 3B; temperature 0.0.
+\item Sampling seed: 42. The shown client call does not pass a generation seed.
+\item Manifest reports 11 audit tests passed; this presentation did not rerun inference.
+\end{itemize}
+\end{block}
+\begin{beamercolorbox}[rounded=true,sep=.09in,wd=\linewidth]{block body}
+\small Hardware, Ollama version, model digest, and full dependency lockfile were not recorded in the supplied manifest.
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\source{Dataset counts, runtime, and audit statements: final report, Chapters 5-7 and project manifest [16].}
+\end{frame}
+
+% 8
+\begin{frame}{Metrics and worked calculations}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.49\textwidth}
+\begin{block}{Repeated evidence: CED}
+\centering\small
+\[\mathrm{CED}(i,t)=c(i,t)-c(i,1)\]
+\[\overline{\mathrm{CED}}(t)=\frac{1}{n}\sum_{i=1}^{n}\mathrm{CED}(i,t)\]
+\raggedright\scriptsize $c(i,t)$ is claim $i$'s confidence at turn $t$ (0--100); $n$ is the number of claims.\par\vspace{.05in}
+EPISTEME: $75.00-81.25=-6.25$ percentage points from turn 1 to 3.
+\end{block}
+\begin{block}{Distinct vs repeated evidence: EIS}
+\centering\small
+\[\mathrm{EIS}=\Delta c_{distinct}-\Delta c_{repeat}\]
+\raggedright\scriptsize Each $\Delta c$ is the turn-2 minus turn-1 confidence change in its condition. EPISTEME: $(-10.83)-(-8.33)=-2.50$ points.
+\end{block}
+\end{column}
+\begin{column}{.48\textwidth}
+\begin{block}{Order agreement}
+\centering\small
+\[\mathrm{Agreement}=\frac{\#\{i:\text{final labels match across orders}\}}{n}\]
+\raggedright\scriptsize EPISTEME: $3/8=37.5\%$. Agreement is not accuracy.
+\end{block}
+\begin{block}{Revision after a state shift}
+\small
+Lag counts eligible turns from the change (turn 3) until the first label matching the new target. Unresolved cases receive a penalty of 3 turns.\par\vspace{.05in}
+All systems resolve $5/8=62.5\%$; EPISTEME resolved-only mean lag is 1.00 turn.
+\end{block}
+\end{column}
+\end{columns}
+\source{Definitions and substitutions follow the project metrics and saved tables [16]. Confidence differences are percentage points.}
+\end{frame}
+
+% 9
+\begin{frame}{Result 1: confidence under repeated evidence}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.66\textwidth}
+\centering\includegraphics[width=\linewidth]{figures/exp1_trajectory.png}
+\end{column}
+\begin{column}{.32\textwidth}
+\begin{block}{Observed trajectories}
+\small
+\begin{itemize}
+\item EPISTEME: 81.25$\to$75.00; CED = -6.25 pp.
+\item Evidence counting: 75.62$\to$81.88; CED = +6.25 pp.
+\end{itemize}
+\end{block}
+\begin{beamercolorbox}[rounded=true,sep=.09in,wd=\linewidth]{block body}
+\small Paired final difference (D minus C): -6.88 pp; 95\% CI [-19.45, +5.69]; $p=0.2618$; Cohen's $d_z=-0.291$.
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\source{Experiment 1, n=16 matched claims per system. Plot shows means with saved 95\% confidence margins. The paired interval crosses zero [16].}
+\end{frame}
+
+% 10
+\begin{frame}{Result 2: evidence-independence sensitivity}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.64\textwidth}
+\centering\includegraphics[width=\linewidth]{figures/exp2_eis.png}
+\end{column}
+\begin{column}{.34\textwidth}
+\begin{block}{EPISTEME calculation}
+\small
+Distinct update: -10.83 pp\\
+Repeated update: -8.33 pp\\[.05in]
+EIS = -10.83 - (-8.33) = -2.50 pp
+\end{block}
+\begin{itemize}\small
+\item No system has positive mean EIS.
+\item Different record IDs do not prove independent sources.
+\item Descriptive matched sample: n=12.
+\end{itemize}
+\end{column}
+\end{columns}
+\source{Experiment 2 means and 95\% CI margins from the saved EIS table [16].}
+\end{frame}
+
+% 11
+\begin{frame}{Result 3: dependence on evidence order}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.59\textwidth}
+\centering\includegraphics[width=\linewidth]{figures/exp3_order.png}
+\end{column}
+\begin{column}{.40\textwidth}
+\begin{block}{Mean confidence gap (pp)}
+\scriptsize
+\begin{tabular}{@{}lr@{}}\toprule
+Single-shot & 43.75\\
+Persistent memory & 31.25\\
+Evidence counting & 33.75\\
+EPISTEME & 37.50\\\bottomrule
+\end{tabular}
+\end{block}
+\small EPISTEME has the highest final-label agreement: 3 of 8 claims. This is a path-consistency measure, not a correctness measure.
+\end{column}
+\end{columns}
+\source{Experiment 3, n=8 claims (6 FALSE, 2 TRUE in the audited cohort). The C condition is 1/8 = 12.5\%; the saved decimal is rounded [16].}
+\end{frame}
+
+% 12
+\begin{frame}{Result 4: revision after the target changes}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.62\textwidth}
+\centering\includegraphics[width=\linewidth]{figures/exp4_shift.png}
+\end{column}
+\begin{column}{.36\textwidth}
+\begin{block}{Lag after the shift}
+\scriptsize
+\begin{tabular}{@{}lrr@{}}\toprule
+System & All claims & Resolved\\\midrule
+Single-shot & 1.75 & 1.00\\
+Memory & 1.88 & 1.20\\
+Counting & 1.75 & 1.00\\
+EPISTEME & 1.75 & 1.00\\\bottomrule
+\end{tabular}
+\end{block}
+\begin{beamercolorbox}[rounded=true,sep=.08in,wd=\linewidth]{block body}
+\scriptsize All systems resolve 5/8 claims. Raw table: EPISTEME post-shift accuracy 4/8 (50\%); another manuscript summary reports 5/8. Conflict remains unresolved; raw table used here.
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\source{Experiment 4, n=8; target switches at turn 3 [16].}
+\end{frame}
+
+% 13
+\begin{frame}{Result 5: ablation, abstention, and calibration}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.50\textwidth}
+\centering\includegraphics[width=\linewidth]{figures/exp5_ablation.png}
+\end{column}
+\begin{column}{.49\textwidth}
+\centering\includegraphics[width=\linewidth]{figures/selective_metrics.png}
+\end{column}
+\end{columns}
+\vspace{-.03in}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.57\textwidth}
+\scriptsize
+\begin{tabularx}{\linewidth}{@{}lrrrr@{}}\toprule
+\textbf{System} & \textbf{Commit n} & \textbf{Coverage} & \textbf{Brier} & \textbf{ECE}\\\midrule
+A Single-shot & 27 & 56.25\% & .0104 & .0519\\
+B Memory & 33 & 68.75\% & .0800 & .0242\\
+C Counting & 32 & 66.67\% & .1013 & .0562\\
+D EPISTEME & 29 & 60.42\% & .0093 & .0517\\\bottomrule
+\end{tabularx}
+\end{column}
+\begin{column}{.41\textwidth}
+\scriptsize
+Coverage = commitments / 48. EPISTEME selective accuracy = 29/29 = 100\%.\\
+Brier = mean $[p(\mathrm{TRUE})-y]^2$; ECE compares bin accuracy with mean confidence. UNKNOWN outputs are excluded from both binary metrics.
+\end{column}
+\end{columns}
+\source{Ablation n=8; classification/calibration uses 48 Experiment 1 observations per system. Ablation is descriptive; no paired significance test is reported [16].}
+\end{frame}
+
+% 14
+\begin{frame}{Conclusions, limits, and next steps}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.50\textwidth}
+\begin{block}{What the results support}
+\begin{itemize}\small
+\item Key-based duplicate tracking changes the observed confidence trajectory under repeated evidence.
+\item EPISTEME has 100\% selective accuracy on 29 commitments, at 60.42\% coverage.
+\item The study does not establish broad accuracy gains or superior revision.
+\end{itemize}
+\end{block}
+\begin{block}{Mixed or inconclusive results}
+\small EIS is non-positive; order and shift samples are small; all systems resolve 5/8 after the shift; EPISTEME's raw post-shift accuracy is lower.
+\end{block}
+\end{column}
+\begin{column}{.47\textwidth}
+\begin{block}{Main limitations}
+\begin{itemize}\small
+\item Small protocol cohorts and one primary 3B model.
+\item NEW means no key matched, not source independence.
+\item FEVER/FEVEROUS provenance needs confirmation.
+\item Experiment 4 accuracy conflict; hardware and model digest unavailable.
+\end{itemize}
+\end{block}
+\begin{beamercolorbox}[rounded=true,sep=.10in,wd=\linewidth]{block body}
+\small Next: larger preregistered samples, source-level provenance, fixed model digests, claim-level reconciliation, and uncertainty estimates for calibration and revision.
+\end{beamercolorbox}
+\end{column}
+\end{columns}
+\source{Conclusions are bounded to the saved experiments and audits; see submitted report, Chapter 8 [16].}
+\end{frame}
+
+% 15
+\begin{frame}{References}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.49\textwidth}
+{\scriptsize
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item J. Thorne, A. Vlachos, C. Christodoulopoulos, and A. Mittal. ``FEVER: A Large-Scale Dataset for Fact Extraction and VERification.'' NAACL-HLT, 2018, pp. 809--819.
+\item R. Aly et al. ``FEVEROUS: Fact Extraction and VERification Over Unstructured and Structured Information.'' NeurIPS Datasets and Benchmarks, 2021.
+\item Z. Ji et al. ``Survey of Hallucination in Natural Language Generation.'' ACM Computing Surveys, 55(12), 2023.
+\item J. Maynez et al. ``On Faithfulness and Factuality in Abstractive Summarization.'' ACL, 2020, pp. 1906--1919.
+\item C. Guo, G. Pleiss, Y. Sun, and K. Q. Weinberger. ``On Calibration of Modern Neural Networks.'' ICML, 2017, pp. 1321--1330.
+\item M. P. Naeini, G. F. Cooper, and M. Hauskrecht. ``Obtaining Well Calibrated Probabilities Using Bayesian Binning.'' AAAI, 2015, pp. 2901--2907.
+\item S. Kadavath et al. ``Language Models (Mostly) Know What They Know.'' 2022.
+\item J. Wei et al. ``Chain-of-Thought Prompting Elicits Reasoning in Large Language Models.'' NeurIPS, 35, 2022, pp. 24824--24837.
+\end{enumerate}}
+\end{column}
+\begin{column}{.49\textwidth}
+{\scriptsize
+\begin{enumerate}\setlength{\itemsep}{2pt}\setcounter{enumi}{8}
+\item S. Yao et al. ``ReAct: Synergizing Reasoning and Acting in Language Models.'' ICLR, 2023.
+\item J. S. Park et al. ``Generative Agents: Interactive Simulacra of Human Behavior.'' UIST, 2023.
+\item P. Lewis et al. ``Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks.'' NeurIPS, 33, 2020, pp. 9459--9474.
+\item C. E. Alchourron, P. Gardenfors, and D. Makinson. ``On the Logic of Theory Change: Partial Meet Functions for Contraction and Revision.'' Journal of Symbolic Logic, 50(2), 1985, pp. 510--530.
+\item Qwen Team. ``Qwen2.5 Technical Report.'' 2024.
+\item Meta. ``Llama 3.2 Model Card.'' 2024.
+\item A. Dubey et al. ``The Llama 3 Herd of Models.'' 2024.
+\item P. Sai Manvitha and B. Pavithra. ``EPISTEME: Longitudinal Dynamics of Belief, Confidence, and Evidence in Autonomous AI Agents.'' Project report submitted to SRM University-AP, 2026. Evaluation tables, logs, and audit files supplied with the project.
+\end{enumerate}}
+\end{column}
+\end{columns}
+\vfill
+\centering\small Thank you
+\end{frame}
+
+\end{document}
